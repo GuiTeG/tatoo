@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INK LEGACY - Studio de Tatuagem Premium | Arte na Pele</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #2a2a2a;
+            --gold: #d4af37;
+            --gold-dark: #b8941f;
+            --white: #ffffff;
+            --off-white: #f5f5f5;
+            --red: #8b0000;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Grain texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.08"/></svg>');
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: overlay;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 9998;
+            transition: all 0.4s ease;
+        }
+
+        header.scrolled {
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 10, 0.98);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-book {
+            padding: 0.9rem 2.5rem;
+            background: var(--gold);
+            color: var(--black);
+            border-radius: 0;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 2px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .btn-book:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .btn-book::after {
+            display: none;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.4) grayscale(40%);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.4), rgba(10, 10, 10, 0.8));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 0 5%;
+            color: var(--white);
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            animation: fadeIn 1s ease-out 0.3s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 8rem;
+            font-weight: 900;
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            text-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+            animation: fadeIn 1s ease-out 0.5s backwards;
+        }
+
+        .hero-description {
+            font-size: 1.5rem;
+            max-width: 700px;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            animation: fadeIn 1s ease-out 0.7s backwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 2rem;
+            animation: fadeIn 1s ease-out 0.9s backwards;
+        }
+
+        .btn {
+            padding: 1.5rem 4rem;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            border: 2px solid;
+            cursor: pointer;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        /* STATS SECTION - TOTALMENTE REVOLUCIONÁRIA! */
+        .stats {
+            padding: 15rem 5%;
+            background: 
+                linear-gradient(135deg, var(--black) 0%, #1a0000 50%, var(--black) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(139, 0, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            animation: pulseBg 8s ease-in-out infinite;
+        }
+
+        @keyframes pulseBg {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .stats-wrapper {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Timeline vertical no centro */
+        .stats-timeline {
+            position: absolute;
+            left: 50%;
+            top: 10%;
+            bottom: 10%;
+            width: 3px;
+            background: linear-gradient(to bottom, 
+                transparent,
+                var(--gold) 20%,
+                var(--gold) 80%,
+                transparent
+            );
+            transform: translateX(-50%);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            width: 15px;
+            height: 15px;
+            background: var(--gold);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px var(--gold);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        .timeline-dot:nth-child(1) { top: 0%; animation-delay: 0s; }
+        .timeline-dot:nth-child(2) { top: 33%; animation-delay: 0.5s; }
+        .timeline-dot:nth-child(3) { top: 66%; animation-delay: 1s; }
+        .timeline-dot:nth-child(4) { top: 100%; animation-delay: 1.5s; }
+
+        @keyframes pulse-dot {
+            0%, 100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 20px var(--gold); }
+            50% { transform: translateX(-50%) scale(1.5); box-shadow: 0 0 40px var(--gold); }
+        }
+
+        .stats-grid-alternate {
+            display: flex;
+            flex-direction: column;
+            gap: 8rem;
+            position: relative;
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10rem;
+            align-items: center;
+            position: relative;
+        }
+
+        .stat-row:nth-child(even) .stat-visual {
+            order: 2;
+        }
+
+        .stat-row:nth-child(even) .stat-info {
+            order: 1;
+            text-align: right;
+        }
+
+        .stat-visual {
+            position: relative;
+        }
+
+        .stat-circle-progress {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring-circle {
+            stroke: rgba(212, 175, 55, 0.1);
+            fill: none;
+            stroke-width: 8;
+        }
+
+        .progress-ring-active {
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 880;
+            stroke-dashoffset: 880;
+            animation: fillProgress 2s ease-out forwards;
+            filter: drop-shadow(0 0 15px var(--gold));
+        }
+
+        @keyframes fillProgress {
+            to { stroke-dashoffset: 88; } /* 90% */
+        }
+
+        .stat-center-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .stat-big-number {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-unit {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+        }
+
+        .stat-info {
+            padding: 2rem;
+        }
+
+        .stat-label {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .stat-description {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .stat-highlight {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 3px solid var(--gold);
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        /* Floating elements */
+        .stat-row::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-30px, 30px) rotate(240deg); }
+        }
+
+        /* Artists Section */
+        .artists {
+            padding: 10rem 5%;
+            background: var(--black);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 8rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.6rem 2rem;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .section-description {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            padding: 6rem 5% 3rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 4px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-bottom {
+            max-width: 1800px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 6rem;
+            }
+
+            .stat-row {
+                gap: 5rem;
+            }
+
+            .stat-circle-progress {
+                width: 250px;
+                height: 250px;
+            }
+
+            .stat-big-number {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .stats {
+                padding: 8rem 5%;
+            }
+
+            .stat-row {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .stat-row:nth-child(even) .stat-visual {
+                order: 1;
+            }
+
+            .stat-row:nth-child(even) .stat-info {
+                order: 2;
+                text-align: left;
+            }
+
+            .stat-circle-progress {
+                width: 200px;
+                height: 200px;
+            }
+
+            .stat-big-number {
+                font-size: 3rem;
+            }
+
+            .stat-label {
+                font-size: 2rem;
+            }
+
+            .stats-timeline {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">INK LEGACY</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#stats">Números</a></li>
+                <li><a href="#artistas">Artistas</a></li>
+                <li><a href="#contato" class="btn-book">Agendar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1598371835965-4a5c5b8b0f5e?w=1920&h=1080&fit=crop" alt="Tattoo Artist Working">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-subtitle">Est. 2015 • São Paulo</div>
+            <h1 class="hero-title">
+                ARTE<br>
+                ETERNA<br>
+                NA PELE
+            </h1>
+            <p class="hero-description">
+                Transformamos suas histórias em obras de arte permanentes. 
+                Cada traço é uma expressão única de identidade e estilo.
+            </p>
+            <div class="hero-cta">
+                <a href="#artistas" class="btn btn-primary">Conhecer Artistas</a>
+                <a href="#stats" class="btn btn-secondary">Nossa História</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" id="stats">
+        <div class="stats-wrapper">
+            <div class="stats-timeline">
+                <div class="timeline-dot"></div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="stats-grid-alternate">
+                <!-- Stat 1 -->
+                <div class="stat-row">
+                    <div class="stat-visual">
+                        <div class="stat-circle-progress">
+                            <svg class="progress-ring" width="300" height="300">
+                                <circle class="progress-ring-circle" cx="150" cy="150" r="140"/>
+                                <circle class="progress-ring-active" cx="150" cy="150" r="140"/>
+                            </svg>
+                            <div class="stat-center-content">
+                                <div class="stat-big-number">10K+</div>
+                                <div class="stat-unit">tattoos</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-label">Tatuagens<br>Realizadas</h3>
+                        <p class="stat-description">
+                            Mais de uma década transformando pele em arte. 
+                            Cada tatuagem é uma história única, eternizada com perfeição técnica e criatividade sem limites.
+                        </p>
+                        <span class="stat-highlight">+ de 300 clientes mensais</span>
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="stat-row">
+                    <div class="stat-visual">
+                        <div class="stat-circle-progress">
+                            <svg class="progress-ring" width="300" height="300">
+                                <circle class="progress-ring-circle" cx="150" cy="150" r="140"/>
+                                <circle class="progress-ring-active" cx="150" cy="150" r="140"/>
+                            </svg>
+                            <div class="stat-center-content">
+                                <div class="stat-big-number">9+</div>
+                                <div class="stat-unit">anos</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-label">Anos de<br>Experiência</h3>
+                        <p class="stat-description">
+                            Desde 2015, refinando técnicas e elevando o padrão da tatuagem premium em São Paulo. 
+                            Tradição encontra inovação em cada trabalho.
+                        </p>
+                        <span class="stat-highlight">Pioneiros em realismo 3D</span>
+                    </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="stat-row">
+                    <div class="stat-visual">
+                        <div class="stat-circle-progress">
+                            <svg class="progress-ring" width="300" height="300">
+                                <circle class="progress-ring-circle" cx="150" cy="150" r="140"/>
+                                <circle class="progress-ring-active" cx="150" cy="150" r="140"/>
+                            </svg>
+                            <div class="stat-center-content">
+                                <div class="stat-big-number">12</div>
+                                <div class="stat-unit">artistas</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-label">Artistas<br>Renomados</h3>
+                        <p class="stat-description">
+                            Time premiado internacionalmente com especialidades em diversos estilos: 
+                            realismo, oriental, aquarela, blackwork e muito mais.
+                        </p>
+                        <span class="stat-highlight">5 prêmios internacionais</span>
+                    </div>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="stat-row">
+                    <div class="stat-visual">
+                        <div class="stat-circle-progress">
+                            <svg class="progress-ring" width="300" height="300">
+                                <circle class="progress-ring-circle" cx="150" cy="150" r="140"/>
+                                <circle class="progress-ring-active" cx="150" cy="150" r="140"/>
+                            </svg>
+                            <div class="stat-center-content">
+                                <div class="stat-big-number">100%</div>
+                                <div class="stat-unit">garantia</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-label">Satisfação<br>Garantida</h3>
+                        <p class="stat-description">
+                            Compromisso inabalável com a excelência. 
+                            Higiene impecável, equipamentos de ponta e acompanhamento completo pós-tatuagem.
+                        </p>
+                        <span class="stat-highlight">Nota 5.0 no Google</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="artists" id="artistas">
+        <div class="section-header">
+            <div class="section-tag">Nossos Mestres</div>
+            <h2 class="section-title">Artistas Premiados</h2>
+            <p class="section-description">
+                Equipe de tatuadores de elite, cada um especializado em estilos únicos, 
+                prontos para transformar sua visão em realidade.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>INK LEGACY</h3>
+                <p>
+                    Studio premium de tatuagem em São Paulo. Arte, técnica e paixão 
+                    em cada projeto desde 2015.
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ink Legacy Studio. Todos os direitos reservados. Arte que dura para sempre.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Animated counter
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (element.dataset.unit || '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (element.dataset.unit || '');
+                }
+            }, 20);
+        };
+
+        // Intersection Observer for stats
+        const observerOptions = {
+            threshold: 0.3
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    
+                    // Animate numbers
+                    const numberElement = entry.target.querySelector('.stat-big-number');
+                    if (numberElement) {
+                        const text = numberElement.textContent;
+                        const match = text.match(/(\d+)/);
+                        if (match) {
+                            const target = parseInt(match[1]);
+                            numberElement.dataset.unit = text.replace(match[1], '');
+                            animateCounter(numberElement, target);
+                        }
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-row').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
